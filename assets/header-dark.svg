@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="224" viewBox="0 0 720 224" role="img" aria-labelledby="hdr-title hdr-desc">
+  <title id="hdr-title">Yimin Wang (@kurhlo)</title>
+  <desc id="hdr-desc">I am an undergraduate in Computer Science at Shanghai University of Electric Power. My research interests center on Video Understanding and Recursive Self-Improvement (RSI)—exploring how multimodal models perceive temporal structure and iteratively refine their own reasoning and capabilities.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .serif { font-family: "Iowan Old Style", Georgia, "Palatino Linotype", "Times New Roman", serif; }
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .animated { display: none; }
+      .still { display: inline; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="ga-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6ee7b7" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(360, 50)" aria-hidden="true">
+    <circle r="46" fill="url(#ga-glow)"/>
+    <g class="animated">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+        <ellipse rx="38" ry="13.5" fill="none" stroke="#6ee7b7" stroke-width="1.25" opacity=".78"/>
+        <circle cx="38" cy="0" r="2.1" fill="#6ee7b7"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="20s" repeatCount="indefinite"/>
+        <ellipse rx="38" ry="13.5" fill="none" stroke="#7dd3fc" stroke-width="1.25" opacity=".72"/>
+        <circle cx="-38" cy="0" r="2.1" fill="#7dd3fc"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="120" to="-240" dur="28s" repeatCount="indefinite"/>
+        <ellipse rx="38" ry="13.5" fill="none" stroke="#c4b5fd" stroke-width="1.25" opacity=".68"/>
+        <circle cx="0" cy="13.5" r="1.9" fill="#c4b5fd"/>
+      </g>
+    </g>
+    <g class="still">
+      <ellipse rx="38" ry="13.5" fill="none" stroke="#6ee7b7" stroke-width="1.25" opacity=".78"/>
+      <ellipse rx="38" ry="13.5" transform="rotate(60)" fill="none" stroke="#7dd3fc" stroke-width="1.25" opacity=".72"/>
+      <ellipse rx="38" ry="13.5" transform="rotate(120)" fill="none" stroke="#c4b5fd" stroke-width="1.25" opacity=".68"/>
+    </g>
+    <circle r="6" fill="#6ee7b7" opacity=".2"/>
+    <circle r="3" fill="#edf2f7"/>
+  </g>
+  <text x="360" y="120" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="#edf2f7" letter-spacing="-0.3">Yimin Wang</text>
+  <g text-anchor="middle" class="sans" font-size="13.2" fill="#94a3b8">
+    <text x="360" y="149">I am an undergraduate in <tspan fill="#edf2f7" font-weight="500">Computer Science</tspan> at <tspan fill="#edf2f7" font-weight="500">Shanghai University of Electric Power</tspan>.</text>
+    <text x="360" y="171">My research interests center on <tspan fill="#6ee7b7" font-weight="600">Video Understanding</tspan> and <tspan fill="#7dd3fc" font-weight="600">Recursive Self-Improvement (RSI)</tspan>—</text>
+    <text x="360" y="193">exploring how multimodal models perceive temporal structure and iteratively</text>
+    <text x="360" y="215">refine their own reasoning and capabilities.</text>
+  </g>
+</svg>

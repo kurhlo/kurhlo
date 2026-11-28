@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate a GitHub profile's contribution staircases using only Python's stdlib.
+"""Generate GitHub profile generative emblem header and contribution staircases using only Python's stdlib.
 
-The public GitHub contributions HTML is the only data source. No token, API
-credentials, third-party service, or Python dependency is needed. A parse or
+The public GitHub contributions HTML is the only external data source. No token,
+API credentials, third-party service, or Python dependency is needed. A parse or
 network failure exits without replacing the existing SVGs.
 """
 
@@ -71,8 +71,6 @@ def parse_calendar(html: str) -> list[dict]:
     parser = CalendarParser()
     parser.feed(html)
     days = sorted(parser.days.values(), key=lambda day: day["date"])
-    # GitHub includes the first partial week, so the rolling calendar can
-    # contain a few more than 365 days. Reject partial or unexpected responses.
     if not 350 <= len(days) <= 378:
         raise ValueError(f"Expected a full yearly calendar, received {len(days)} days")
     for index, day in enumerate(days):
@@ -118,6 +116,87 @@ def metadata(username: str, days: list[dict]) -> str:
     }, separators=(",", ":")))
 
 
+def header_banner(*, mobile: bool, dark: bool) -> str:
+    width, height = (360, 258) if mobile else (720, 224)
+    cx = width // 2
+    ink, sub, c1, c2, c3, halo_op = (
+        ("#edf2f7", "#94a3b8", "#6ee7b7", "#7dd3fc", "#c4b5fd", "0.18")
+        if dark else
+        ("#18181b", "#52525b", "#059669", "#0284c7", "#7c3aed", "0.11")
+    )
+
+    if mobile:
+        emblem_y, rx, ry, halo_r = 44, 32, 11.5, 40
+        text_block = f'''  <text x="{cx}" y="106" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="{ink}" letter-spacing="-0.2">Yimin Wang</text>
+  <g text-anchor="middle" class="sans" font-size="12" fill="{sub}">
+    <text x="{cx}" y="132">I am an undergraduate in <tspan fill="{ink}" font-weight="500">Computer Science</tspan></text>
+    <text x="{cx}" y="151">at <tspan fill="{ink}" font-weight="500">Shanghai University of Electric Power</tspan>.</text>
+    <text x="{cx}" y="172">My research interests center on <tspan fill="{c1}" font-weight="600">Video Understanding</tspan></text>
+    <text x="{cx}" y="191">and <tspan fill="{c2}" font-weight="600">Recursive Self-Improvement (RSI)</tspan>—</text>
+    <text x="{cx}" y="210">exploring how multimodal models perceive temporal</text>
+    <text x="{cx}" y="229">structure and iteratively refine their own</text>
+    <text x="{cx}" y="248">reasoning and capabilities.</text>
+  </g>'''
+    else:
+        emblem_y, rx, ry, halo_r = 50, 38, 13.5, 46
+        text_block = f'''  <text x="{cx}" y="120" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="{ink}" letter-spacing="-0.3">Yimin Wang</text>
+  <g text-anchor="middle" class="sans" font-size="13.2" fill="{sub}">
+    <text x="{cx}" y="149">I am an undergraduate in <tspan fill="{ink}" font-weight="500">Computer Science</tspan> at <tspan fill="{ink}" font-weight="500">Shanghai University of Electric Power</tspan>.</text>
+    <text x="{cx}" y="171">My research interests center on <tspan fill="{c1}" font-weight="600">Video Understanding</tspan> and <tspan fill="{c2}" font-weight="600">Recursive Self-Improvement (RSI)</tspan>—</text>
+    <text x="{cx}" y="193">exploring how multimodal models perceive temporal structure and iteratively</text>
+    <text x="{cx}" y="215">refine their own reasoning and capabilities.</text>
+  </g>'''
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="hdr-title hdr-desc">
+  <title id="hdr-title">Yimin Wang (@kurhlo)</title>
+  <desc id="hdr-desc">I am an undergraduate in Computer Science at Shanghai University of Electric Power. My research interests center on Video Understanding and Recursive Self-Improvement (RSI)—exploring how multimodal models perceive temporal structure and iteratively refine their own reasoning and capabilities.</desc>
+  <style>
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    .serif {{ font-family: "Iowan Old Style", Georgia, "Palatino Linotype", "Times New Roman", serif; }}
+    .still {{ display: none; }}
+    @media (prefers-reduced-motion: reduce) {{
+      .animated {{ display: none; }}
+      .still {{ display: inline; }}
+    }}
+  </style>
+  <defs>
+    <radialGradient id="ga-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="{c1}" stop-opacity="{halo_op}"/>
+      <stop offset="1" stop-color="{c2}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate({cx}, {emblem_y})" aria-hidden="true">
+    <circle r="{halo_r}" fill="url(#ga-glow)"/>
+    <g class="animated">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+        <ellipse rx="{rx}" ry="{ry}" fill="none" stroke="{c1}" stroke-width="1.25" opacity=".78"/>
+        <circle cx="{rx}" cy="0" r="2.1" fill="{c1}"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="20s" repeatCount="indefinite"/>
+        <ellipse rx="{rx}" ry="{ry}" fill="none" stroke="{c2}" stroke-width="1.25" opacity=".72"/>
+        <circle cx="-{rx}" cy="0" r="2.1" fill="{c2}"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="120" to="-240" dur="28s" repeatCount="indefinite"/>
+        <ellipse rx="{rx}" ry="{ry}" fill="none" stroke="{c3}" stroke-width="1.25" opacity=".68"/>
+        <circle cx="0" cy="{ry}" r="1.9" fill="{c3}"/>
+      </g>
+    </g>
+    <g class="still">
+      <ellipse rx="{rx}" ry="{ry}" fill="none" stroke="{c1}" stroke-width="1.25" opacity=".78"/>
+      <ellipse rx="{rx}" ry="{ry}" transform="rotate(60)" fill="none" stroke="{c2}" stroke-width="1.25" opacity=".72"/>
+      <ellipse rx="{rx}" ry="{ry}" transform="rotate(120)" fill="none" stroke="{c3}" stroke-width="1.25" opacity=".68"/>
+    </g>
+    <circle r="6" fill="{c1}" opacity=".2"/>
+    <circle r="3" fill="{ink}"/>
+  </g>
+{text_block}
+</svg>
+'''
+
+
 def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: bool) -> str:
     first, last = (date.fromisoformat(days[index]["date"]) for index in (0, -1))
     months = []
@@ -125,12 +204,13 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
         observed = list(month_days)
         months.append((date.fromisoformat(observed[-1]["date"]), sum(day["count"] for day in observed)))
     total = sum(count for _, count in months)
-    width, height = (360, 115) if mobile else (720, 87)
-    left, right, top, bottom, axis = (10, 350, 54, 93, 109) if mobile else (247, 706, 11, 61, 79)
-    title_y, count_y, count_size = (17, 42, 23) if mobile else (30, 57, 26)
-    ink, muted, rule, trail_start, mint, comet = (
-        ("#e6edf3", "#9da7b3", "#30363d", "#4e8f7d", "#90dcc7", "#adf5df") if dark
-        else ("#1f2328", "#57606a", "#d8dee4", "#78a394", "#337c67", "#367d69")
+    width, height = (360, 126) if mobile else (720, 102)
+    rule_left, rule_right = (16, 344) if mobile else (36, 684)
+    left, right, top, bottom, axis = (16, 344, 62, 102, 119) if mobile else (244, 684, 24, 74, 92)
+    label_x, title_y, count_y, count_size = (16, 28, 52, 23) if mobile else (36, 38, 70, 27)
+    ink, muted, rule, start_c, end_c, comet, area_op = (
+        ("#edf2f7", "#64748b", "#212834", "#c4b5fd", "#6ee7b7", "#7dd3fc", "0.15") if dark
+        else ("#18181b", "#64748b", "#e4e7ec", "#7c3aed", "#059669", "#0284c7", "0.10")
     )
 
     cumulative = 0
@@ -145,10 +225,10 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
         distances.append(x - left + bottom - y)
         readings.append((cumulative, f"{end:%b %Y}"))
     path = " ".join(path_commands)
-    length = distances[-1]
+    area_path = f"{path} V{bottom} H{left} Z"
+    length = max(distances[-1], 1.0)
     fractions = [distance / length for distance in distances] + [1.0]
 
-    # Draw over 5.2 seconds, then leave the full chart visible until the next pass.
     cycle_seconds = 12
     draw_end = 5.2 / cycle_seconds
     fade_end = draw_end + 0.3 / cycle_seconds
@@ -164,13 +244,13 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
                 f'{mode} dur="{cycle_seconds}s" repeatCount="indefinite"/>')
 
     def reading(count, period):
-        return (f'<text x="10" y="{count_y}" fill="{ink}" font-size="{count_size}" '
-                f'font-weight="600">{count:,}<tspan dx="8" font-size="11.5" '
+        return (f'<text x="{label_x}" y="{count_y}" class="serif" fill="{ink}" font-size="{count_size}" '
+                f'font-weight="700">{count:,}<tspan dx="8" class="mono" font-size="10.5" '
                 f'font-weight="400" fill="{muted}">{period}</tspan></text>')
 
     tails = []
     band = (22 if mobile else 29) / length / 4
-    for index, (weight, opacity) in enumerate(((1.7, 0.20), (2.1, 0.36), (2.6, 0.54), (3.2, 0.78))):
+    for index, (weight, opacity) in enumerate(((1.7, 0.20), (2.1, 0.36), (2.6, 0.56), (3.2, 0.80))):
         travel = animation("stroke-dashoffset", [band * (4 - index) - fraction for fraction in fractions])
         tails.append(f'<path class="line" d="{path}" pathLength="1" stroke="{comet}" stroke-width="{weight}" '
                      f'stroke-opacity="{opacity}" stroke-dasharray="{band:.6f} 1">{travel}</path>')
@@ -190,8 +270,8 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
     show_total = animation("visibility", ["hidden", "visible", "visible"], [0, draw_end, 1], discrete=True)
     counter = "\n    ".join(monthly_readings)
     end_y = top if total else bottom
-    marker = (f'<circle cx="{right}" cy="{end_y}" r="5.7" fill="{mint}" opacity=".2"/>'
-              f'<circle cx="{right}" cy="{end_y}" r="3" fill="{mint}"/>')
+    marker = (f'<circle cx="{right}" cy="{end_y}" r="5.7" fill="{comet}" opacity=".22"/>'
+              f'<circle cx="{right}" cy="{end_y}" r="2.9" fill="{comet}"/>')
     midpoint = (first + (last - first) / 2).replace(day=1)
     mid_x = left + (right - left) * (midpoint - first).days / (last - first).days
     counts = "; ".join(f"{end:%Y-%m}: {count}" for end, count in months)
@@ -200,7 +280,8 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
   <desc id="description">{escape(username)}: {total} public contributions from {first} to {last}. The staircase rises at the end of each observed month. Monthly counts, including partial months: {counts}.</desc>
   <metadata>{metadata(username, days)}</metadata>
   <style>
-    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
+    .serif {{ font-family: "Iowan Old Style", Georgia, "Palatino Linotype", "Times New Roman", serif; font-variant-numeric: tabular-nums; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }}
     .line {{ fill: none; stroke-linecap: round; stroke-linejoin: round; }}
     .still {{ display: none; }}
     @media (prefers-reduced-motion: reduce) {{
@@ -208,21 +289,32 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
       .still {{ display: inline; }}
     }}
   </style>
-  <defs><linearGradient id="mint"><stop offset="0" stop-color="{trail_start}"/><stop offset="1" stop-color="{mint}"/></linearGradient></defs>
-  <text x="10" y="{title_y}" fill="{ink}" font-size="13.5" font-weight="600">Public contributions</text>
-  <line x1="{left}" x2="{right}" y1="{(top + bottom) / 2}" y2="{(top + bottom) / 2}" stroke="{rule}" opacity=".65"/>
+  <defs>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{start_c}"/>
+      <stop offset="1" stop-color="{end_c}"/>
+    </linearGradient>
+    <linearGradient id="act-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{end_c}" stop-opacity="{area_op}"/>
+      <stop offset="1" stop-color="{end_c}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="{rule_left}" x2="{rule_right}" y1="8" y2="8" stroke="{rule}"/>
+  <text x="{label_x}" y="{title_y}" class="mono" fill="{muted}" font-size="10" font-weight="600" letter-spacing="1.2">PUBLIC CONTRIBUTIONS</text>
+  <line x1="{left}" x2="{right}" y1="{(top + bottom) / 2}" y2="{(top + bottom) / 2}" stroke="{rule}" stroke-dasharray="2 4" opacity=".7"/>
   <line x1="{left}" x2="{right}" y1="{bottom}" y2="{bottom}" stroke="{rule}"/>
-  <path class="line" d="{path}" stroke="{mint}" stroke-width="1.2" opacity=".22"/>
+  <path class="line" d="{path}" stroke="{end_c}" stroke-width="1.2" opacity=".2"/>
   <g class="animated" aria-hidden="true">
-    <path class="line" d="{path}" pathLength="1" stroke="url(#mint)" stroke-width="1.6" stroke-dasharray="1">{reveal}</path>
+    <g opacity="1">{at_end}<path d="{area_path}" fill="url(#act-area)"/></g>
+    <path class="line" d="{path}" pathLength="1" stroke="url(#mint)" stroke-width="1.75" stroke-dasharray="1">{reveal}</path>
     <g opacity="0">
       {appear}
       {tail}
       <g>
         <animateMotion path="{path}" keyPoints="{decimals(fractions)}" keyTimes="{decimals(times)}" calcMode="linear" dur="{cycle_seconds}s" repeatCount="indefinite"/>
-        <circle r="5.9" fill="{mint}" opacity=".24"/>
-        <circle r="3.35" fill="{comet}"/>
-        <circle r="1.7" fill="#edfff8"/>
+        <circle r="6.2" fill="{comet}" opacity=".26"/>
+        <circle r="3.3" fill="{comet}"/>
+        <circle r="1.6" fill="#ffffff"/>
       </g>
     </g>
     <g opacity="1">{at_end}{marker}</g>
@@ -230,11 +322,12 @@ def activity_staircase(username: str, days: list[dict], *, mobile: bool, dark: b
     <g visibility="visible">{show_total}{full_reading}</g>
   </g>
   <g class="still" aria-hidden="true">
-    <path class="line" d="{path}" stroke="url(#mint)" stroke-width="1.6"/>
+    <path d="{area_path}" fill="url(#act-area)"/>
+    <path class="line" d="{path}" stroke="url(#mint)" stroke-width="1.75"/>
     {marker}
     {full_reading}
   </g>
-  <g fill="{muted}" font-size="11">
+  <g class="mono" fill="{muted}" font-size="10">
     <text x="{left}" y="{axis}">{first:%b %Y}</text>
     <text x="{mid_x:.2f}" y="{axis}" text-anchor="middle">{midpoint:%b %Y}</text>
     <text x="{right}" y="{axis}" text-anchor="end">{last:%b %Y}</text>
@@ -257,13 +350,15 @@ def main() -> None:
             if arguments.calendar_html else fetch_calendar(arguments.username))
     days = parse_calendar(html)
     images = {
+        "header.svg": header_banner(mobile=False, dark=False),
+        "header-dark.svg": header_banner(mobile=False, dark=True),
+        "header-mobile.svg": header_banner(mobile=True, dark=False),
+        "header-mobile-dark.svg": header_banner(mobile=True, dark=True),
         "activity.svg": activity_staircase(arguments.username, days, mobile=False, dark=False),
         "activity-dark.svg": activity_staircase(arguments.username, days, mobile=False, dark=True),
         "activity-mobile.svg": activity_staircase(arguments.username, days, mobile=True, dark=False),
         "activity-mobile-dark.svg": activity_staircase(arguments.username, days, mobile=True, dark=True),
     }
-    # Validate all documents before writing any file. This retains the
-    # previous known-good images when GitHub changes its HTML unexpectedly.
     for svg in images.values():
         ET.fromstring(svg)
     arguments.output_dir.mkdir(parents=True, exist_ok=True)

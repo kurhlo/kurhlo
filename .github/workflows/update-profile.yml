@@ -30,28 +30,19 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Generate contribution staircases
+      - name: Generate profile header and contribution staircases
         env:
           PROFILE_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_profile.py --username "$PROFILE_USERNAME"
-
-      - name: Generate contribution snake
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          outputs: |
-            assets/contributions.svg?color_snake=#4b9e86&color_dots=#ebedf0,#d8eae3,#aed3c3,#7cb49d,#4b8e72
-            assets/contributions-dark.svg?palette=github-dark&color_snake=#7bcbb4&color_dots=#21262d,#17382e,#235345,#397d65,#65aa8e
 
       - name: Commit updated visuals
         run: |
           git add assets/*.svg
           if git diff --cached --quiet; then
-            echo "Contribution visuals are already up to date."
+            echo "Profile visuals are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh contribution visuals"
+          git commit -m "Refresh profile visuals"
           git push
