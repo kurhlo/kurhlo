@@ -3,7 +3,7 @@
   <desc id="description">kurhlo: 295 public contributions from 2025-11-30 to 2026-12-04. The staircase rises at the end of each observed month. Monthly counts, including partial months: 2025-11: 0; 2025-12: 0; 2026-01: 0; 2026-02: 0; 2026-03: 1; 2026-04: 3; 2026-05: 24; 2026-06: 140; 2026-07: 13; 2026-08: 28; 2026-09: 25; 2026-10: 9; 2026-11: 33; 2026-12: 19.</desc>
   <metadata>{&quot;username&quot;:&quot;kurhlo&quot;,&quot;source&quot;:&quot;https://github.com/users/kurhlo/contributions&quot;,&quot;first_date&quot;:&quot;2025-11-30&quot;,&quot;last_date&quot;:&quot;2026-12-04&quot;,&quot;total&quot;:295,&quot;days&quot;:370}</metadata>
   <style>
-    .serif { font-family: "Iowan Old Style", Georgia, "Palatino Linotype", "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+    .serif { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .still { display: none; }
